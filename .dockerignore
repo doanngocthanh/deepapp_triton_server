@@ -1,0 +1,10 @@
+.git
+.gitignore
+README.md
+test_vietocr.py
+*.md
+.env
+__pycache__
+*.pyc
+.pytest_cache
+.vscode

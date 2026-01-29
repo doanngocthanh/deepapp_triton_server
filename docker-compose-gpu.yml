@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  tritonserver:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: tritonserver-vietocr
+    ports:
+      - "8000:8000"  # HTTP
+      - "8001:8001"  # gRPC
+      - "8002:8002"  # Metrics
+    volumes:
+      - ./model_repository:/models
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    restart: unless-stopped
+    environment:
+      - CUDA_VISIBLE_DEVICES=0
